@@ -104,7 +104,7 @@
     .contact h2{font-size:clamp(2rem,4vw,3rem);margin:5px 0 12px;letter-spacing:-.06em;line-height:1.16}.contact p{color:var(--muted);margin:0 0 18px;max-width:610px;font-size:.93rem}
     .contact-buttons{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px}.contact small{display:block;color:var(--muted);margin-top:14px}
     footer{padding:42px 0 25px;margin-top:55px;border-top:1px solid var(--line)}.footer-line{display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap}
-    .footer-line p,.footlinks{font-size:.83rem;color:var(--muted);margin:0}.footlinks{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-line p,.footlinks{font-size:.83rem;color:var(--muted);margin:0}.footlinks{display:flex;gap:20px;flex-wrap:wrap}.footer-email{font-size:.88rem;color:var(--muted);margin:25px 0 0}.footer-email a{color:var(--accent);font-weight:650;overflow-wrap:anywhere}.footer-email a:hover{text-decoration:underline}
     .owner{margin-top:27px;border-top:1px solid var(--line);padding-top:20px}.owner summary{font-size:.8rem;color:var(--muted);font-weight:750;width:max-content;max-width:100%}.owner summary:hover{color:var(--accent)}.owner-inner{margin-top:17px;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--surface);display:grid;gap:15px}
     .owner p{color:var(--muted);font-size:.83rem;margin:0}.owner .buttons .btn{min-height:42px;font-size:.82rem;padding:10px 15px}
     .hidden,[hidden]{display:none!important}.editing [data-edit]{background:var(--glow);border-radius:4px;outline:1px dashed var(--accent);outline-offset:4px;cursor:text}.editing [data-edit]:focus{outline:2px solid var(--accent)}
@@ -144,7 +144,7 @@
         <span class="eyebrow">Programmatic &amp; Paid Media Operations</span>
         <h1 id="hero-title">Smarter media.<br><span class="gradient-text">Stronger results.</span></h1>
         <p class="hero-name">Hello, I'm <strong data-edit="name">Kasukurthi Sairam</strong></p>
-        <p class="intro" data-edit="headline">Senior Executive, Ad Operations — specializing in campaign activation, programmatic advertising, performance optimization, and precise reporting.</p>
+        <p class="intro" data-edit="headline">I'm a Senior Executive in Ad Operations with hands-on experience managing programmatic and paid social campaigns from setup through reporting. I combine accurate trafficking, campaign QA, daily pacing, data-led optimization and performance insights to help brands reach the right audiences and achieve meaningful results.</p>
         <div class="buttons">
           <a class="btn btn-primary" href="./Sairam_Resume.pdf" download="Kasukurthi_Sairam_CV.pdf">↓ &nbsp; Download My CV</a>
           <a class="btn" href="#experience">Explore My Experience &nbsp; ↗</a>
@@ -169,7 +169,7 @@
     <section class="section reveal" id="about" aria-labelledby="about-title">
       <div class="section-head"><div><span class="section-index">01 / About</span><h2 class="section-title" id="about-title">The person behind the campaigns.</h2></div><p class="section-caption">Blending hands-on activation, analytical thinking, and operational discipline.</p></div>
       <div class="about-grid">
-        <div class="panel about-main"><p data-edit="about">I'm a digital marketing and ad operations professional with experience across programmatic advertising and paid social. I specialize in campaign trafficking, quality assurance, tracking, daily pacing, performance optimization and reporting. I enjoy translating campaign data into practical actions and keeping complex media operations organized.</p></div>
+        <div class="panel about-main"><p data-edit="about">I'm a digital marketing and Ad Operations professional with more than five years of experience supporting programmatic and paid social campaigns. My work covers the full campaign lifecycle — from setup, trafficking, tracking tags and creative quality assurance to budget pacing, optimization, performance analysis and reporting. I've worked with platforms such as DV360, CM360, The Trade Desk and Meta, collaborating with teams to troubleshoot delivery challenges and turn campaign data into clear, actionable recommendations. I enjoy combining attention to detail, analytical thinking and practical problem-solving to keep complex campaigns organized, efficient and results-focused.</p></div>
         <div class="panel about-aside">
           <div class="data-row"><span>Current role</span><strong data-edit="current-role">Senior Executive, Ad Operations</strong></div>
           <div class="data-row"><span>Current company</span><strong data-edit="current-company">Audience Group</strong></div>
@@ -207,8 +207,8 @@
     </section>
     <section class="section reveal" id="contact" aria-labelledby="contact-title">
       <div class="contact">
-        <div><span class="section-index">06 / Let's connect</span><h2 id="contact-title">Have a campaign or<br><span class="gradient-text">an opportunity in mind?</span></h2><p>I'm always happy to connect and talk about ad operations, media strategy, and digital advertising.</p><small>Email: <span data-edit="email">sairam@audiencegroup.com</span></small></div>
-        <div class="contact-buttons"><a id="emailLink" class="btn btn-primary" href="mailto:sairam@audiencegroup.com">✉ &nbsp; Email Me</a><a class="btn" href="./Sairam_Resume.pdf" download="Kasukurthi_Sairam_CV.pdf">↓ &nbsp; Download CV</a></div>
+        <div><span class="section-index">06 / Let's connect</span><h2 id="contact-title">Have a campaign or<br><span class="gradient-text">an opportunity in mind?</span></h2><p>I'm always happy to connect and talk about ad operations, media strategy, and digital advertising.</p><small>Email: <span data-edit="email">k.sairam5125@gmail.com</span></small></div>
+        <div class="contact-buttons"><a id="emailLink" class="btn btn-primary" href="mailto:k.sairam5125@gmail.com">✉ &nbsp; Email Me</a><a class="btn" href="./Sairam_Resume.pdf" download="Kasukurthi_Sairam_CV.pdf">↓ &nbsp; Download CV</a></div>
       </div>
     </section>
   </main>
@@ -223,6 +223,7 @@
           <p id="status" role="status" aria-live="polite">Your CV download uses <code>Sairam_Resume.pdf</code> in the same GitHub folder.</p>
         </div>
       </details>
+      <p class="footer-email">Personal email: <a id="footerEmailLink" href="mailto:k.sairam5125@gmail.com">k.sairam5125@gmail.com</a></p>
     </div>
   </footer>
   <script>
@@ -242,6 +243,8 @@
     function updateEmail(){
       const address=(document.querySelector('[data-edit="email"]')?.textContent||'').trim();
       document.getElementById('emailLink').href='mailto:'+address;
+      const footerEmail=document.getElementById('footerEmailLink');
+      if(footerEmail){footerEmail.textContent=address;footerEmail.href='mailto:'+address;}
     }
     function applyTheme(name,keep=true){
       if(!['midnight','violet','forest','ivory'].includes(name))return;
@@ -252,6 +255,10 @@
     }
     try{
       const data=JSON.parse(localStorage.getItem(contentKey)||'{}');
+      // Migrate previously saved defaults while retaining any custom edits.
+      if(data.headline==="Senior Executive, Ad Operations — specializing in campaign activation, programmatic advertising, performance optimization, and precise reporting.")delete data.headline;
+      if(data.about==="I'm a digital marketing and ad operations professional with experience across programmatic advertising and paid social. I specialize in campaign trafficking, quality assurance, tracking, daily pacing, performance optimization and reporting. I enjoy translating campaign data into practical actions and keeping complex media operations organized.")delete data.about;
+      if(data.email==='sairam@audiencegroup.com')delete data.email;
       editable.forEach(el=>{if(typeof data[el.dataset.edit]==='string')el.textContent=data[el.dataset.edit]});
       const storedTheme=localStorage.getItem(themeKey);
       if(storedTheme)applyTheme(storedTheme,false);
