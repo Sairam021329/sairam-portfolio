@@ -7,29 +7,11 @@
   <meta name="theme-color" content="#080f20">
   <title>Kasukurthi Sairam — Ad Operations & Digital Marketing</title>
   <style>
-    :root,html[data-theme="midnight"]{
+    :root{
       color-scheme:dark;
       --bg:#070F1C;--bg-soft:#0C1729;--surface:#112034;--surface2:#162840;
       --line:#283C56;--text:#EFF7FF;--muted:#9DB0C9;--accent:#60E7D9;--accent2:#81A8FF;
       --ink:#09202A;--glow:rgba(85,218,219,.19);--shade:rgba(2,7,16,.58);
-    }
-    html[data-theme="violet"]{
-      color-scheme:dark;
-      --bg:#110C22;--bg-soft:#201431;--surface:#241B3D;--surface2:#302249;
-      --line:#49345E;--text:#FAF4FF;--muted:#C3B2D7;--accent:#C4A5FF;--accent2:#FA96D2;
-      --ink:#1E1032;--glow:rgba(176,131,251,.20);--shade:rgba(14,4,24,.60);
-    }
-    html[data-theme="forest"]{
-      color-scheme:dark;
-      --bg:#061B18;--bg-soft:#0D2A25;--surface:#123229;--surface2:#184037;
-      --line:#31564B;--text:#F0FFF8;--muted:#ACCCBF;--accent:#70E6AD;--accent2:#ECCB87;
-      --ink:#07251B;--glow:rgba(95,215,156,.19);--shade:rgba(4,24,18,.58);
-    }
-    html[data-theme="ivory"]{
-      color-scheme:light;
-      --bg:#F5F7FB;--bg-soft:#E9EEF6;--surface:#FFFFFF;--surface2:#EDF3FA;
-      --line:#D7E1EF;--text:#142844;--muted:#60738C;--accent:#2764DD;--accent2:#168F99;
-      --ink:#FFFFFF;--glow:rgba(52,96,207,.11);--shade:rgba(40,73,113,.09);
     }
     *,*::before,*::after{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -46,13 +28,6 @@
     .navtools{display:flex;align-items:center;gap:10px}
     .navcv{border:1px solid var(--line);padding:10px 17px;border-radius:999px;font-size:.84rem;font-weight:750;background:var(--surface)}
     .navcv:hover{border-color:var(--accent)}
-    .theme-menu{position:relative}.theme-menu>summary{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--text);font-weight:750;font-size:.85rem;white-space:nowrap}.theme-menu>summary::-webkit-details-marker{display:none}.theme-menu>summary:hover{border-color:var(--accent)}
-    .theme-menu[open]>summary{border-color:var(--accent)}.theme-popup{position:absolute;right:0;top:calc(100% + 12px);width:min(350px,90vw);padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 64px var(--shade);z-index:102}
-    .theme-popup h3{font-size:.83rem;margin:1px 8px 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
-    .theme-opt{display:flex;width:100%;align-items:center;gap:13px;padding:10px 9px;text-align:left;background:transparent;color:var(--text);border-radius:12px;font-size:.9rem;font-weight:700}
-    .theme-opt:hover,.theme-opt[aria-pressed="true"]{background:var(--surface2)}.theme-opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--accent)}
-    .theme-dots{display:flex;gap:3px;padding:4px;background:var(--opt-bg);border-radius:18px;border:1px solid #ffffff25}
-    .theme-dots i{display:block;width:12px;height:12px;border-radius:50%;background:var(--swatch)}
     .hero{padding:92px 0 86px;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(360px,.86fr);gap:45px;align-items:center;min-height:680px}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
     .eyebrow::before{content:"";height:7px;width:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--glow)}
@@ -160,13 +135,6 @@
     .motion-field::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:.07}
     .motion-dot{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 13px var(--accent);opacity:.28;animation:particleFloat var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
     main.container,footer{position:relative;z-index:1}
-    .motion-menu{z-index:105}
-    .motion-opt{width:100%;display:flex;align-items:center;gap:11px;border:0;padding:12px 10px;text-align:left;background:transparent;color:var(--text);border-radius:12px}
-    .motion-opt:hover,.motion-opt[aria-pressed="true"]{background:var(--surface2)}
-    .motion-opt .motion-symbol{font-size:1.18rem;color:var(--accent);width:25px;text-align:center}
-    .motion-opt span:last-child{display:grid;gap:1px}.motion-opt b{font-size:.89rem}.motion-opt small{font-size:.72rem;color:var(--muted)}
-    .motion-opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--accent);font-weight:900}
-    .motion-menu .theme-popup{width:min(315px,88vw)}
     .motion-zone{position:relative;isolation:isolate}
     .motion-zone::before{content:"";position:absolute;inset:6px -10px;z-index:-1;border-radius:28px;pointer-events:none;background:radial-gradient(350px circle at var(--hover-x,50%) var(--hover-y,50%),var(--glow),transparent 75%);opacity:0;transition:opacity .4s}
     .motion-zone:hover::before{opacity:var(--zone-alpha,.2)}
@@ -194,32 +162,22 @@
     @keyframes neonBorder{50%{box-shadow:0 25px 60px var(--glow),0 0 32px var(--glow)}}
     @keyframes pulseNode{50%{box-shadow:0 0 0 7px var(--glow)}}
     @keyframes gradientFlow{50%{background-position:100% 50%}}
-    /* Smooth Professional: calm, subtle, elegant section-and-card reactions */
-    html[data-motion="smooth"]{--zone-alpha:.15;--card-alpha:.17}
-    html[data-motion="smooth"] .motion-dot{display:none}
-    html[data-motion="smooth"] .motion-field::before{opacity:.20}
-    html[data-motion="smooth"] .motion-field::after{opacity:.035}
-    html[data-motion="smooth"] .portrait-orbit,html[data-motion="smooth"] .portrait-card,html[data-motion="smooth"] .float-tag,html[data-motion="smooth"] .portrait-scan,html[data-motion="smooth"] .hero h1 .gradient-text,html[data-motion="smooth"] .node,html[data-motion="smooth"] .visual-frame::before,html[data-motion="smooth"] .contact::after{animation:none}
-    html[data-motion="smooth"] .motion-ready .motion-item{transition-duration:.62s;transform:translateY(14px)}
-    html[data-motion="smooth"] .motion-ready .motion-item.motion-visible{transform:translateY(0)}
-    html[data-motion="smooth"] .panel.motion-reactive:hover{--lift:-3px}
-    html[data-motion="smooth"] .hero::before{opacity:.1}
     /* Strong Futuristic: moving atmospheric grid, glowing panels and lively interactions */
-    html[data-motion="futuristic"]{--zone-alpha:.52;--card-alpha:.60}
-    html[data-motion="futuristic"] .motion-field::before{animation:fieldFloat 18s ease-in-out infinite alternate}
-    html[data-motion="futuristic"] .motion-field::after{opacity:.14;animation:gridDrift 18s linear infinite}
-    html[data-motion="futuristic"] .panel.motion-reactive:hover{--lift:-8px;box-shadow:0 24px 56px var(--glow)}
-    html[data-motion="futuristic"] .contact.motion-reactive:hover{box-shadow:0 20px 70px var(--glow);border-color:var(--accent)}
-    html[data-motion="futuristic"] .visual-frame.motion-reactive:hover{box-shadow:0 32px 85px var(--glow)}
-    html[data-motion="futuristic"] .job::before{animation:pulseNode 3s ease-in-out infinite}
-    html[data-motion="futuristic"] .job:nth-child(2)::before{animation-delay:-1s}
-    html[data-motion="futuristic"] .job:nth-child(3)::before{animation-delay:-2s}
-    html[data-motion="futuristic"] .btn-primary{background-size:200% 100%;animation:gradientFlow 6s ease-in-out infinite}
-    html[data-motion="futuristic"] .cap-icon{animation:portraitFloat 5.5s ease-in-out infinite}
-    html[data-motion="futuristic"] .cap-card:nth-child(2) .cap-icon{animation-delay:-2s}
-    html[data-motion="futuristic"] .portrait-stage{filter:drop-shadow(0 7px 20px var(--glow))}
-    html[data-motion="futuristic"] .contact{animation:neonBorder 9s ease-in-out infinite}
-    @media(max-width:560px){.nav{gap:9px}.navtools{gap:6px}.motion-menu>summary,.theme-menu>summary{padding:8px 10px;font-size:.75rem}.motion-menu .theme-popup{right:-80px}}
+    :root{--zone-alpha:.52;--card-alpha:.60}
+    :root .motion-field::before{animation:fieldFloat 18s ease-in-out infinite alternate}
+    :root .motion-field::after{opacity:.14;animation:gridDrift 18s linear infinite}
+    :root .panel.motion-reactive:hover{--lift:-8px;box-shadow:0 24px 56px var(--glow)}
+    :root .contact.motion-reactive:hover{box-shadow:0 20px 70px var(--glow);border-color:var(--accent)}
+    :root .visual-frame.motion-reactive:hover{box-shadow:0 32px 85px var(--glow)}
+    :root .job::before{animation:pulseNode 3s ease-in-out infinite}
+    :root .job:nth-child(2)::before{animation-delay:-1s}
+    :root .job:nth-child(3)::before{animation-delay:-2s}
+    :root .btn-primary{background-size:200% 100%;animation:gradientFlow 6s ease-in-out infinite}
+    :root .cap-icon{animation:portraitFloat 5.5s ease-in-out infinite}
+    :root .cap-card:nth-child(2) .cap-icon{animation-delay:-2s}
+    :root .portrait-stage{filter:drop-shadow(0 7px 20px var(--glow))}
+    :root .contact{animation:neonBorder 9s ease-in-out infinite}
+
     @media(prefers-reduced-motion:reduce){.motion-ready .motion-item{opacity:1!important;transform:none!important;transition:none!important}.motion-dot{display:none!important}.motion-field::before,.motion-field::after,.section-head::after{animation:none!important}.panel.motion-reactive{transform:none!important}.panel.motion-reactive:hover{transform:none!important}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
   </style>
@@ -247,24 +205,6 @@
         <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#toolkit">Tools</a><a href="#contact">Contact</a>
       </div>
       <div class="navtools">
-        <details class="theme-menu" id="themeMenu">
-          <summary>◐ &nbsp; Colors</summary>
-          <div class="theme-popup" role="group" aria-label="Choose a color theme">
-            <h3>Choose your palette</h3>
-            <button class="theme-opt" data-theme-choice="midnight" type="button" aria-pressed="true"><span class="theme-dots" style="--opt-bg:#070F1C"><i style="--swatch:#60E7D9"></i><i style="--swatch:#81A8FF"></i><i style="--swatch:#EFF7FF"></i></span> Midnight Cyan</button>
-            <button class="theme-opt" data-theme-choice="violet" type="button" aria-pressed="false"><span class="theme-dots" style="--opt-bg:#110C22"><i style="--swatch:#C4A5FF"></i><i style="--swatch:#FA96D2"></i><i style="--swatch:#FAF4FF"></i></span> Royal Violet</button>
-            <button class="theme-opt" data-theme-choice="forest" type="button" aria-pressed="false"><span class="theme-dots" style="--opt-bg:#061B18"><i style="--swatch:#70E6AD"></i><i style="--swatch:#ECCB87"></i><i style="--swatch:#F0FFF8"></i></span> Forest Gold</button>
-            <button class="theme-opt" data-theme-choice="ivory" type="button" aria-pressed="false"><span class="theme-dots" style="--opt-bg:#F5F7FB"><i style="--swatch:#2764DD"></i><i style="--swatch:#168F99"></i><i style="--swatch:#FFFFFF"></i></span> Ivory Blue</button>
-          </div>
-        </details>
-        <details class="theme-menu motion-menu" id="motionMenu">
-          <summary>✧ &nbsp; Motion</summary>
-          <div class="theme-popup" role="group" aria-label="Choose animation style">
-            <h3>Animation style</h3>
-            <button class="motion-opt" data-motion-choice="smooth" type="button" aria-pressed="false"><span class="motion-symbol">◌</span><span><b>Smooth Professional</b><small>Elegant movement · soft hover glow</small></span></button>
-            <button class="motion-opt" data-motion-choice="futuristic" type="button" aria-pressed="true"><span class="motion-symbol">✦</span><span><b>Strong Futuristic</b><small>Neon grid · 3D tilt · particles</small></span></button>
-          </div>
-        </details>
         <a class="navcv" href="./Sairam_Resume.pdf" download="Kasukurthi_Sairam_CV.pdf">↓ Resume</a>
       </div>
     </nav>
@@ -371,47 +311,6 @@
   (()=>{
     'use strict';
     const root=document.documentElement;
-    const siteId=root.dataset.siteId;
-    const themeKey='sairam-v2-theme-'+siteId;
-    const motionKey='sairam-v3-motion-'+siteId;
-    const motionMenu=document.getElementById('motionMenu');
-    const motionButtons=[...document.querySelectorAll('[data-motion-choice]')];
-    const themeMenu=document.getElementById('themeMenu');
-    const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
-    document.getElementById('year').textContent=new Date().getFullYear();
-    function applyTheme(name,keep=true){
-      if(!['midnight','violet','forest','ivory'].includes(name))return;
-      root.dataset.theme=name;
-      themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===name)));
-      if(keep)try{localStorage.setItem(themeKey,name)}catch(e){}
-    }
-    try{
-      const storedTheme=localStorage.getItem(themeKey);
-      if(storedTheme)applyTheme(storedTheme,false);
-    }catch(e){}
-    function applyMotion(preset,persist=true){
-      if(!['smooth','futuristic'].includes(preset))return;
-      root.dataset.motion=preset;
-      motionButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.motionChoice===preset)));
-      if(persist){
-        try{localStorage.setItem(motionKey,preset)}catch(e){}
-        try{
-          const url=new URL(location.href);
-          url.searchParams.set('motion',preset);
-          history.replaceState(null,'',url.toString());
-        }catch(e){}
-      }
-    }
-    let chosenMotion='futuristic';
-    try{
-      const fromLink=new URL(location.href).searchParams.get('motion');
-      const fromStorage=localStorage.getItem(motionKey);
-      chosenMotion=['smooth','futuristic'].includes(fromLink)?fromLink:fromStorage;
-    }catch(e){}
-    applyMotion(['smooth','futuristic'].includes(chosenMotion)?chosenMotion:'futuristic',false);
-    motionButtons.forEach(btn=>btn.addEventListener('click',()=>{applyMotion(btn.dataset.motionChoice);motionMenu.open=false;}));
-    themeButtons.forEach(btn=>btn.addEventListener('click',()=>{applyTheme(btn.dataset.themeChoice);themeMenu.open=false;}));
-    document.addEventListener('click',event=>{if(!themeMenu.contains(event.target))themeMenu.open=false;if(!motionMenu.contains(event.target))motionMenu.open=false});
     const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{
       entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}})
     },{threshold:.06}):null;
