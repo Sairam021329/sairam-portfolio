@@ -113,10 +113,53 @@
     @media(max-width:1050px){.navlinks{gap:15px}.hero{grid-template-columns:1fr .83fr;gap:22px}.visual-frame{padding:22px}.container{width:min(1180px,calc(100% - 38px))}}
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:34px;padding:68px 0 44px;min-height:0}.illustration{max-width:540px}.about-grid,.lower-grid{grid-template-columns:1fr}.expertise-grid{grid-template-columns:1fr 1fr}.navlinks{display:none}.section{padding:65px 0}.hero h1{max-width:760px}}
     @media(max-width:560px){.container{width:calc(100% - 34px)}.nav{min-height:68px}.navcv{display:none}.hero{padding-top:53px}h1{font-size:clamp(3.25rem,13vw,5rem)}.visual-frame{min-height:0}.section-head{display:block}.section-caption{text-align:left;margin-top:15px}.expertise-grid{grid-template-columns:1fr}.job-top{display:block}.job-date{display:inline-block;margin-top:13px}.job{padding:23px}.contact{padding:28px 22px;display:block}.contact-buttons{margin-top:20px}.about-main,.about-aside,.toolbox,.simple-panel{padding:23px}.hero-links{gap:10px}.data-row{flex-direction:column;align-items:flex-start;gap:5px}.data-row strong{text-align:left}}
+
+    /* Futuristic motion system and the future portrait slot */
+    .hero{position:relative;isolation:isolate}
+    .hero::before{content:"";pointer-events:none;position:absolute;inset:4% -6% 8%;z-index:-1;opacity:.22;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 70% 65% at 65% 48%,#000,transparent)}
+    .hero>div:first-child{animation:heroEnter .85s ease-out both}
+    .hero h1 .gradient-text{background-size:210% 210%;animation:prismShift 9s ease-in-out infinite}
+    .scroll-progress{position:fixed;inset:0 auto auto 0;z-index:200;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none}
+    .portrait-stage{position:relative;isolation:isolate;min-height:560px;display:grid;place-items:center;perspective:1100px}
+    .portrait-stage::before{content:"";position:absolute;inset:7% 0;background:radial-gradient(circle at 55% 45%,var(--glow) 0,transparent 65%);filter:blur(14px);animation:ambientBreath 7s ease-in-out infinite;pointer-events:none}
+    .portrait-orbit{position:absolute;width:min(550px,120%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;opacity:.52;pointer-events:none;animation:orbitSpin 28s linear infinite}
+    .portrait-orbit::before{content:"";position:absolute;top:12%;left:17%;height:11px;width:11px;background:var(--accent);box-shadow:0 0 21px var(--accent);border-radius:50%}
+    .portrait-orbit.second{width:min(450px,100%);opacity:.30;animation-direction:reverse;animation-duration:36s;border-style:dashed}
+    .portrait-orbit.second::before{top:auto;left:auto;right:6%;bottom:22%;background:var(--accent2)}
+    .portrait-card{width:min(390px,93%);padding:18px;position:relative;border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 90%,transparent),var(--bg-soft));box-shadow:0 36px 75px var(--shade),0 0 47px var(--glow);backdrop-filter:blur(16px);overflow:hidden;transform-style:preserve-3d;animation:portraitFloat 6.8s ease-in-out infinite;transition:transform .3s,box-shadow .3s}
+    .portrait-card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid transparent;background:conic-gradient(from 0deg,transparent,var(--accent),transparent,var(--accent2),transparent) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.45;pointer-events:none;animation:orbitSpin 15s linear infinite}
+    .portrait-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .portrait-top strong{color:var(--accent);font-size:.69rem}
+    .portrait-photo-wrap{position:relative;height:350px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 39%,var(--glow),transparent 58%),linear-gradient(160deg,var(--surface2),var(--bg));border-radius:20px;display:grid;place-items:center;isolation:isolate}
+    .portrait-photo-wrap::before{content:"";position:absolute;inset:0;opacity:.30;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7px,var(--line) 8px);pointer-events:none}
+    .portrait-placeholder{display:grid;place-items:center;gap:6px;text-align:center;z-index:1}
+    .portrait-initials{font-size:clamp(6rem,12vw,8.4rem);line-height:1;letter-spacing:-.12em;font-weight:850;color:var(--text);opacity:.88;text-shadow:0 0 32px var(--glow)}
+    .portrait-placeholder small{font-size:.7rem;color:var(--accent);font-weight:800;letter-spacing:.20em}
+    .portrait-photo-wrap img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:2;filter:saturate(.92) contrast(1.04)}
+    .portrait-photo-wrap img[hidden]{display:none}
+    .portrait-scan{position:absolute;top:-25%;left:0;right:0;height:18%;z-index:3;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 23%,transparent),transparent);pointer-events:none;opacity:.38;animation:photoScan 7.5s ease-in-out infinite}
+    .portrait-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px 3px}
+    .portrait-bottom strong{font-size:1.05rem;letter-spacing:-.04em}.portrait-bottom small{display:block;color:var(--muted);font-size:.69rem;letter-spacing:.05em}
+    .photo-indicator{color:var(--accent);font-size:.68rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap}
+    .float-tag{position:absolute;z-index:5;padding:11px 15px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-radius:12px;box-shadow:0 15px 35px var(--shade);color:var(--text);font-size:.75rem;font-weight:750;animation:portraitFloat 5.5s ease-in-out infinite}
+    .float-tag strong{color:var(--accent)}.float-tag-a{left:-6%;top:18%;animation-delay:-1.3s}.float-tag-b{right:-7%;bottom:15%;animation-delay:-3s}
+    .workflow-section{padding-top:40px}.workflow-illustration{width:100%;max-width:none}.workflow-illustration .visual-frame{min-height:0;padding:34px 38px}.workflow-illustration .visual-frame h2{max-width:780px;margin:16px 0}.workflow-illustration .diagram{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.workflow-illustration .node{min-height:132px}
+    .cap-card,.job,.toolbox{transition:transform .25s,border-color .25s,box-shadow .25s}.cap-card:hover,.job:hover{box-shadow:0 17px 42px var(--glow)}
+    @keyframes heroEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes prismShift{0%,100%{background-position:0 40%}50%{background-position:100% 60%}}
+    @keyframes ambientBreath{50%{opacity:.6;transform:scale(1.08)}}
+    @keyframes orbitSpin{to{transform:rotate(360deg)}}
+    @keyframes portraitFloat{50%{transform:translateY(-11px)}}
+    @keyframes photoScan{0%,100%{top:-25%;opacity:0}35%,65%{opacity:.40}85%{top:110%;opacity:0}}
+    @media(max-width:1050px){.float-tag-a{left:0}.float-tag-b{right:0}.portrait-card{width:min(365px,91%)}}
+    @media(max-width:850px){.portrait-stage{min-height:505px;max-width:570px;margin-inline:auto}.workflow-illustration .diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-illustration .node{min-height:108px}}
+    @media(max-width:560px){.portrait-stage{min-height:455px}.portrait-card{width:min(325px,86%);padding:13px}.portrait-photo-wrap{height:285px}.portrait-initials{font-size:6.8rem}.float-tag{padding:8px 10px;font-size:.65rem}.float-tag-a{left:-1%;top:9%}.float-tag-b{right:-1%;bottom:9%}.portrait-orbit{width:112%}.workflow-illustration .visual-frame{padding:22px}.workflow-illustration .diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-illustration .node{padding:12px}}
+    @media(prefers-reduced-motion:reduce){.hero>div:first-child,.portrait-card,.float-tag,.portrait-orbit,.portrait-scan,.portrait-stage::before,.hero h1 .gradient-text{animation:none!important}.portrait-card{transform:none!important}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="topbar">
     <nav class="container nav" aria-label="Primary navigation">
       <a href="#home" class="wordmark" aria-label="Sairam home"><strong>SAIRAM</strong><em>.</em></a>
@@ -151,7 +194,25 @@
         </div>
         <div class="hero-links"><span><b>Based in</b> <span data-edit="hero-location">Hyderabad, India</span></span><span><b>Experience</b> Ad Operations since 2021</span></div>
       </div>
-      <div class="illustration" aria-label="Illustration of a four-step advertising campaign workflow">
+      <div class="portrait-stage" aria-label="Profile portrait area">
+        <div class="portrait-orbit" aria-hidden="true"></div>
+        <div class="portrait-orbit second" aria-hidden="true"></div>
+        <div class="float-tag float-tag-a" aria-hidden="true"><strong>✦</strong> &nbsp; DIGITAL MEDIA</div>
+        <div class="portrait-card" id="portraitCard">
+          <div class="portrait-top"><strong>● PERSONAL PROFILE</strong><span>PORTFOLIO / 2026</span></div>
+          <div class="portrait-photo-wrap" id="photoWrap">
+            <div class="portrait-placeholder" id="portraitPlaceholder" aria-hidden="true"><span class="portrait-initials">KS</span><small>PHOTO SPACE RESERVED</small></div>
+            <img id="profilePhoto" src="./profile-photo.jpg" alt="Portrait of Kasukurthi Sairam" decoding="async" hidden>
+            <span class="portrait-scan" aria-hidden="true"></span>
+          </div>
+          <div class="portrait-bottom"><div><strong>Kasukurthi Sairam</strong><small>Ad Operations · Digital Marketing</small></div><span class="photo-indicator" id="photoIndicator">Photo ready</span></div>
+        </div>
+        <div class="float-tag float-tag-b" aria-hidden="true">⌁ &nbsp; <strong>DATA-DRIVEN</strong> THINKING</div>
+      </div>
+    </section>
+    <section class="section reveal workflow-section" id="approach" aria-labelledby="approach-title">
+      <div class="section-head"><div><span class="section-index">My process</span><h2 class="section-title" id="approach-title">The campaign mission control.</h2></div><p class="section-caption">An end-to-end approach that connects media execution with measurable outcomes.</p></div>
+      <div class="illustration workflow-illustration" aria-label="Illustration of a four-step advertising campaign workflow">
         <div class="visual-frame" id="visualFrame">
           <div class="panel-label"><span>My approach</span><span class="statuspill">Always data-led</span></div>
           <h2>From campaign launch to <span class="gradient-text">measurable impact.</span></h2>
@@ -218,8 +279,8 @@
       <details class="owner" id="ownerTools">
         <summary>✎ Owner tools — edit this profile without coding</summary>
         <div class="owner-inner">
-          <p>Use <b>Edit Text</b> to change highlighted content. Choose a palette using <b>Colors</b> at the top. Click <b>Download Updated Website</b> to save a new <code>index.html</code> and upload that file to your GitHub repository. Changes in this browser are not automatically published online.</p>
-          <div class="buttons"><button class="btn" id="editBtn" type="button">✎ Edit Text</button><button class="btn btn-primary" id="saveBtn" type="button" hidden>✓ Save Changes</button><button class="btn" id="exportBtn" type="button">↓ Download Updated Website</button></div>
+          <p>Use <b>Edit Text</b> to update your profile, or <b>Add Photo</b> to preview a JPG, PNG or WebP portrait without coding. Download the updated <code>index.html</code> and publish it to GitHub. Alternatively, upload a photo named <code>profile-photo.jpg</code> beside <code>index.html</code> on GitHub and it will appear automatically. Browser-only edits are not published to everyone.</p>
+          <div class="buttons"><button class="btn" id="editBtn" type="button">✎ Edit Text</button><button class="btn btn-primary" id="saveBtn" type="button" hidden>✓ Save Changes</button><label class="btn" for="profilePhotoInput">▣ Add Photo</label><input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp" hidden><button class="btn" id="removePhotoBtn" type="button">Remove Photo</button><button class="btn" id="exportBtn" type="button">↓ Download Updated Website</button></div>
           <p id="status" role="status" aria-live="polite">Your CV download uses <code>Sairam_Resume.pdf</code> in the same GitHub folder.</p>
         </div>
       </details>
@@ -311,6 +372,73 @@
       });
       frame.addEventListener('pointerleave',()=>{frame.style.transform='rotateY(0) rotateX(0)'})
     }
+
+    // Keep the homepage usable without any photo. A matching profile-photo.jpg
+    // uploaded to the repository is automatically displayed when available.
+    const profilePhoto=document.getElementById('profilePhoto');
+    const photoPlaceholder=document.getElementById('portraitPlaceholder');
+    const photoIndicator=document.getElementById('photoIndicator');
+    const photoKey='sairam-v2-photo-'+siteId;
+    function setPhotoVisibility(available){
+      profilePhoto.hidden=!available;
+      photoPlaceholder.hidden=available;
+      photoIndicator.textContent=available?'Photo added':'Photo ready';
+    }
+    profilePhoto.addEventListener('load',()=>setPhotoVisibility(true));
+    profilePhoto.addEventListener('error',()=>setPhotoVisibility(false));
+    if(profilePhoto.complete && profilePhoto.naturalWidth>0)setPhotoVisibility(true);
+    try{const localPhoto=localStorage.getItem(photoKey);if(localPhoto)profilePhoto.src=localPhoto}catch(e){}
+    document.getElementById('profilePhotoInput').addEventListener('change',event=>{
+      const file=event.target.files&&event.target.files[0];if(!file)return;
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4500000){
+        status.textContent='Choose a JPG, PNG or WebP photo smaller than 4.5 MB.';event.target.value='';return;
+      }
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const data=String(reader.result||'');
+        if(!data.startsWith('data:image/'))return;
+        profilePhoto.src=data;
+        try{localStorage.setItem(photoKey,data)}catch(e){}
+        status.textContent='Photo preview added. Download Updated Website and publish index.html to make it public.';
+      };
+      reader.readAsDataURL(file);
+      event.target.value='';
+    });
+    document.getElementById('removePhotoBtn').addEventListener('click',()=>{
+      try{localStorage.removeItem(photoKey)}catch(e){}
+      profilePhoto.src='./profile-photo.jpg';
+      setPhotoVisibility(false);
+      status.textContent='Photo preview removed. If profile-photo.jpg exists on GitHub, that photo will still appear.';
+    });
+    // A light touch of depth on the portrait, with motion disabled for users
+    // who prefer reduced animation or use touch-only devices.
+    const portraitCard=document.getElementById('portraitCard');
+    if(portraitCard&&!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
+      portraitCard.addEventListener('pointermove',event=>{
+        const b=portraitCard.getBoundingClientRect();
+        const x=(event.clientX-b.left)/b.width-.5;
+        const y=(event.clientY-b.top)/b.height-.5;
+        portraitCard.style.animation='none';
+        portraitCard.style.transform='rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';
+      });
+      portraitCard.addEventListener('pointerleave',()=>{
+        portraitCard.style.transform='';
+        portraitCard.style.animation='';
+      });
+    }
+    // Thin scroll progress line.
+    const scrollProgress=document.getElementById('scrollProgress');
+    let progressQueued=false;
+    const updateProgress=()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      scrollProgress.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
+      progressQueued=false;
+    };
+    window.addEventListener('scroll',()=>{
+      if(!progressQueued){progressQueued=true;requestAnimationFrame(updateProgress)}
+    },{passive:true});
+    window.addEventListener('resize',updateProgress);
+    updateProgress();
   })();
   </script>
 </body>
