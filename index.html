@@ -292,7 +292,7 @@
           <div class="portrait-top"><strong>● PERSONAL PROFILE</strong><span>PORTFOLIO / 2026</span></div>
           <div class="portrait-photo-wrap" id="photoWrap">
             <div class="portrait-placeholder" id="portraitPlaceholder" aria-hidden="true"><span class="portrait-initials">KS</span><small>PHOTO SPACE RESERVED</small></div>
-            <img id="profilePhoto" src="./profile-photo.jpg" alt="Portrait of Kasukurthi Sairam" decoding="async" hidden>
+            <img id="profilePhoto" src="./profile-photo.webp" alt="Portrait of Kasukurthi Sairam" decoding="async" hidden>
             <span class="portrait-scan" aria-hidden="true"></span>
           </div>
           <div class="portrait-bottom"><div><strong>Kasukurthi Sairam</strong><small>Ad Operations · Digital Marketing</small></div><span class="photo-indicator" id="photoIndicator">Photo ready</span></div>
@@ -369,7 +369,7 @@
       <details class="owner" id="ownerTools">
         <summary>✎ Owner tools — edit this profile without coding</summary>
         <div class="owner-inner">
-          <p>Use <b>Edit Text</b> to update your profile, or <b>Add Photo</b> to preview a JPG, PNG or WebP portrait without coding. Download the updated <code>index.html</code> and publish it to GitHub. Alternatively, upload a photo named <code>profile-photo.jpg</code> beside <code>index.html</code> on GitHub and it will appear automatically. Browser-only edits are not published to everyone.</p>
+          <p>Use <b>Edit Text</b> to update your profile, or <b>Add Photo</b> to preview a JPG, PNG or WebP portrait without coding. Download the updated <code>index.html</code> and publish it to GitHub. Alternatively, upload a photo named <code>profile-photo.webp</code> beside <code>index.html</code> on GitHub and it will appear automatically. Browser-only edits are not published to everyone.</p>
           <div class="buttons"><button class="btn" id="editBtn" type="button">✎ Edit Text</button><button class="btn btn-primary" id="saveBtn" type="button" hidden>✓ Save Changes</button><label class="btn" for="profilePhotoInput">▣ Add Photo</label><input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp" hidden><button class="btn" id="removePhotoBtn" type="button">Remove Photo</button><button class="btn" id="exportBtn" type="button">↓ Download Updated Website</button></div>
           <p id="status" role="status" aria-live="polite">Your CV download uses <code>Sairam_Resume.pdf</code> in the same GitHub folder.</p>
         </div>
@@ -490,7 +490,7 @@
       frame.addEventListener('pointerleave',()=>{frame.style.transform='rotateY(0) rotateX(0)'})
     }
 
-    // Keep the homepage usable without any photo. A matching profile-photo.jpg
+    // Keep the homepage usable without any photo. A matching profile-photo.webp
     // uploaded to the repository is automatically displayed when available.
     const profilePhoto=document.getElementById('profilePhoto');
     const photoPlaceholder=document.getElementById('portraitPlaceholder');
@@ -523,9 +523,9 @@
     });
     document.getElementById('removePhotoBtn').addEventListener('click',()=>{
       try{localStorage.removeItem(photoKey)}catch(e){}
-      profilePhoto.src='./profile-photo.jpg';
+      profilePhoto.src='./profile-photo.webp';
       setPhotoVisibility(false);
-      status.textContent='Photo preview removed. If profile-photo.jpg exists on GitHub, that photo will still appear.';
+      status.textContent='Photo preview removed. If profile-photo.webp exists on GitHub, that photo will still appear.';
     });
     // A light touch of depth on the portrait, with motion disabled for users
     // who prefer reduced animation or use touch-only devices.
