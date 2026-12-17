@@ -99,7 +99,7 @@
     .portrait-orbit::before{content:"";position:absolute;top:12%;left:17%;height:11px;width:11px;background:var(--accent);box-shadow:0 0 21px var(--accent);border-radius:50%}
     .portrait-orbit.second{width:min(450px,100%);opacity:.30;animation-direction:reverse;animation-duration:36s;border-style:dashed}
     .portrait-orbit.second::before{top:auto;left:auto;right:6%;bottom:22%;background:var(--accent2)}
-    .portrait-card{width:min(390px,93%);padding:18px;position:relative;border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 90%,transparent),var(--bg-soft));box-shadow:0 36px 75px var(--shade),0 0 47px var(--glow);backdrop-filter:blur(16px);overflow:hidden;transform-style:preserve-3d;animation:portraitFloat 6.8s ease-in-out infinite;transition:transform .3s,box-shadow .3s}
+    .portrait-card{width:min(390px,93%);padding:18px;position:relative;border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 90%,transparent),var(--bg-soft));box-shadow:0 36px 75px var(--shade),0 0 47px var(--glow);backdrop-filter:blur(16px);overflow:hidden;transform-style:flat;animation:none;transition:box-shadow .3s}
     .portrait-card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid transparent;background:conic-gradient(from 0deg,transparent,var(--accent),transparent,var(--accent2),transparent) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.45;pointer-events:none;animation:orbitSpin 15s linear infinite}
     .portrait-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
     .portrait-top strong{color:var(--accent);font-size:.69rem}
@@ -108,8 +108,8 @@
     .portrait-placeholder{display:grid;place-items:center;gap:6px;text-align:center;z-index:1}
     .portrait-initials{font-size:clamp(6rem,12vw,8.4rem);line-height:1;letter-spacing:-.12em;font-weight:850;color:var(--text);opacity:.88;text-shadow:0 0 32px var(--glow)}
     .portrait-placeholder small{font-size:.7rem;color:var(--accent);font-weight:800;letter-spacing:.20em}
-    .portrait-photo-wrap img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:2;filter:saturate(.92) contrast(1.04)}
-    .portrait-photo-wrap img[hidden]{display:none}
+    .portrait-photo-wrap img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:2;filter:none;image-rendering:auto}
+    .portrait-photo-wrap img[hidden]{display:none}.portrait-photo-wrap:has(img:not([hidden]))::before{display:none}.portrait-photo-wrap:has(img:not([hidden])) .portrait-scan{display:none}
     .portrait-scan{position:absolute;top:-25%;left:0;right:0;height:18%;z-index:3;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 23%,transparent),transparent);pointer-events:none;opacity:.38;animation:photoScan 7.5s ease-in-out infinite}
     .portrait-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px 3px}
     .portrait-bottom strong{font-size:1.05rem;letter-spacing:-.04em}.portrait-bottom small{display:block;color:var(--muted);font-size:.69rem;letter-spacing:.05em}
@@ -339,22 +339,8 @@
     profilePhoto.addEventListener('error',()=>setPhotoVisibility(false));
     if(profilePhoto.complete && profilePhoto.naturalWidth>0)setPhotoVisibility(true);
 
-    // A light touch of depth on the portrait, with motion disabled for users
-    // who prefer reduced animation or use touch-only devices.
-    const portraitCard=document.getElementById('portraitCard');
-    if(portraitCard&&!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
-      portraitCard.addEventListener('pointermove',event=>{
-        const b=portraitCard.getBoundingClientRect();
-        const x=(event.clientX-b.left)/b.width-.5;
-        const y=(event.clientY-b.top)/b.height-.5;
-        portraitCard.style.animation='none';
-        portraitCard.style.transform='rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';
-      });
-      portraitCard.addEventListener('pointerleave',()=>{
-        portraitCard.style.transform='';
-        portraitCard.style.animation='';
-      });
-    }
+    // The photo card remains static for maximum portrait clarity;
+    // orbit rings and the futuristic interface remain animated.
     // Thin scroll progress line.
     const scrollProgress=document.getElementById('scrollProgress');
     let progressQueued=false;
