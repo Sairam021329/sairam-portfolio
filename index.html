@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight" data-site-id="sairam-v2-20261217">
+<html lang="en" data-theme="midnight" data-motion="futuristic" data-site-id="sairam-v2-20261217">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -155,11 +155,93 @@
     @media(max-width:850px){.portrait-stage{min-height:505px;max-width:570px;margin-inline:auto}.workflow-illustration .diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-illustration .node{min-height:108px}}
     @media(max-width:560px){.portrait-stage{min-height:455px}.portrait-card{width:min(325px,86%);padding:13px}.portrait-photo-wrap{height:285px}.portrait-initials{font-size:6.8rem}.float-tag{padding:8px 10px;font-size:.65rem}.float-tag-a{left:-1%;top:9%}.float-tag-b{right:-1%;bottom:9%}.portrait-orbit{width:112%}.workflow-illustration .visual-frame{padding:22px}.workflow-illustration .diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-illustration .node{padding:12px}}
     @media(prefers-reduced-motion:reduce){.hero>div:first-child,.portrait-card,.float-tag,.portrait-orbit,.portrait-scan,.portrait-stage::before,.hero h1 .gradient-text{animation:none!important}.portrait-card{transform:none!important}}
+
+    /* Two selectable whole-site motion systems */
+    .motion-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .motion-field::before{content:"";position:absolute;inset:-22%;background:radial-gradient(ellipse at 22% 30%,var(--glow),transparent 36%),radial-gradient(ellipse at 82% 72%,var(--glow),transparent 38%);opacity:.42}
+    .motion-field::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:.07}
+    .motion-dot{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 13px var(--accent);opacity:.28;animation:particleFloat var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+    main.container,footer{position:relative;z-index:1}
+    .motion-menu{z-index:105}
+    .motion-opt{width:100%;display:flex;align-items:center;gap:11px;border:0;padding:12px 10px;text-align:left;background:transparent;color:var(--text);border-radius:12px}
+    .motion-opt:hover,.motion-opt[aria-pressed="true"]{background:var(--surface2)}
+    .motion-opt .motion-symbol{font-size:1.18rem;color:var(--accent);width:25px;text-align:center}
+    .motion-opt span:last-child{display:grid;gap:1px}.motion-opt b{font-size:.89rem}.motion-opt small{font-size:.72rem;color:var(--muted)}
+    .motion-opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--accent);font-weight:900}
+    .motion-menu .theme-popup{width:min(315px,88vw)}
+    .motion-zone{position:relative;isolation:isolate}
+    .motion-zone::before{content:"";position:absolute;inset:6px -10px;z-index:-1;border-radius:28px;pointer-events:none;background:radial-gradient(350px circle at var(--hover-x,50%) var(--hover-y,50%),var(--glow),transparent 75%);opacity:0;transition:opacity .4s}
+    .motion-zone:hover::before{opacity:var(--zone-alpha,.2)}
+    .panel.motion-reactive,.visual-frame.motion-reactive,.contact.motion-reactive{--hover-x:50%;--hover-y:50%}
+    .panel.motion-reactive::after,.visual-frame.motion-reactive::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(290px circle at var(--hover-x) var(--hover-y),var(--glow),transparent 75%);opacity:0;transition:opacity .3s}
+    .contact.motion-reactive::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--hover-x) var(--hover-y),var(--glow),transparent 75%);opacity:0;transition:opacity .3s}
+    .contact.motion-reactive:hover::before,.panel.motion-reactive:hover::after,.visual-frame.motion-reactive:hover::after{opacity:var(--card-alpha,.26)}
+    .panel.motion-reactive{--lift:0px;--tilt-x:0deg;--tilt-y:0deg;transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+    .panel.motion-reactive:hover{--lift:-5px;border-color:color-mix(in srgb,var(--accent) 65%,var(--line))}
+    .cap-card.motion-reactive:hover{transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift))}
+    .contact.motion-reactive>*,.visual-frame.motion-reactive>*{position:relative;z-index:3}
+    .contact.motion-reactive::after{z-index:0}
+    .section-head{position:relative}
+    .section-head::after{content:"";position:absolute;bottom:-11px;left:0;width:72px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);transform-origin:left;animation:subtleLine 4s ease-in-out infinite}
+    .chip{transition:transform .25s,border-color .25s,box-shadow .25s}.chip:hover{transform:translateY(-4px);box-shadow:0 8px 22px var(--glow)}
+    .navlinks a{position:relative}.navlinks a::after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .24s}.navlinks a:hover::after{transform:scaleX(1)}
+    .motion-ready .motion-item{opacity:0;transform:translateY(26px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.75,.2,1);transition-delay:var(--stagger,0ms)}
+    .motion-ready .motion-item.motion-visible{opacity:1;transform:translateY(0)}
+    .motion-ready .motion-item.panel.motion-reactive{transform:translateY(25px)}
+    .motion-ready .motion-item.panel.motion-reactive.motion-visible{transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift))}
+    @keyframes particleFloat{to{transform:translate3d(36px,-70px,0);opacity:.06}}
+    @keyframes fieldFloat{to{transform:translate3d(7%,4%,0) rotate(9deg)}}
+    @keyframes gridDrift{to{background-position:64px 64px}}
+    @keyframes subtleLine{50%{opacity:.45;transform:scaleX(.75)}}
+    @keyframes neonBorder{50%{box-shadow:0 25px 60px var(--glow),0 0 32px var(--glow)}}
+    @keyframes pulseNode{50%{box-shadow:0 0 0 7px var(--glow)}}
+    @keyframes gradientFlow{50%{background-position:100% 50%}}
+    /* Smooth Professional: calm, subtle, elegant section-and-card reactions */
+    html[data-motion="smooth"]{--zone-alpha:.15;--card-alpha:.17}
+    html[data-motion="smooth"] .motion-dot{display:none}
+    html[data-motion="smooth"] .motion-field::before{opacity:.20}
+    html[data-motion="smooth"] .motion-field::after{opacity:.035}
+    html[data-motion="smooth"] .portrait-orbit,html[data-motion="smooth"] .portrait-card,html[data-motion="smooth"] .float-tag,html[data-motion="smooth"] .portrait-scan,html[data-motion="smooth"] .hero h1 .gradient-text,html[data-motion="smooth"] .node,html[data-motion="smooth"] .visual-frame::before,html[data-motion="smooth"] .contact::after{animation:none}
+    html[data-motion="smooth"] .motion-ready .motion-item{transition-duration:.62s;transform:translateY(14px)}
+    html[data-motion="smooth"] .motion-ready .motion-item.motion-visible{transform:translateY(0)}
+    html[data-motion="smooth"] .panel.motion-reactive:hover{--lift:-3px}
+    html[data-motion="smooth"] .hero::before{opacity:.1}
+    /* Strong Futuristic: moving atmospheric grid, glowing panels and lively interactions */
+    html[data-motion="futuristic"]{--zone-alpha:.52;--card-alpha:.60}
+    html[data-motion="futuristic"] .motion-field::before{animation:fieldFloat 18s ease-in-out infinite alternate}
+    html[data-motion="futuristic"] .motion-field::after{opacity:.14;animation:gridDrift 18s linear infinite}
+    html[data-motion="futuristic"] .panel.motion-reactive:hover{--lift:-8px;box-shadow:0 24px 56px var(--glow)}
+    html[data-motion="futuristic"] .contact.motion-reactive:hover{box-shadow:0 20px 70px var(--glow);border-color:var(--accent)}
+    html[data-motion="futuristic"] .visual-frame.motion-reactive:hover{box-shadow:0 32px 85px var(--glow)}
+    html[data-motion="futuristic"] .job::before{animation:pulseNode 3s ease-in-out infinite}
+    html[data-motion="futuristic"] .job:nth-child(2)::before{animation-delay:-1s}
+    html[data-motion="futuristic"] .job:nth-child(3)::before{animation-delay:-2s}
+    html[data-motion="futuristic"] .btn-primary{background-size:200% 100%;animation:gradientFlow 6s ease-in-out infinite}
+    html[data-motion="futuristic"] .cap-icon{animation:portraitFloat 5.5s ease-in-out infinite}
+    html[data-motion="futuristic"] .cap-card:nth-child(2) .cap-icon{animation-delay:-2s}
+    html[data-motion="futuristic"] .portrait-stage{filter:drop-shadow(0 7px 20px var(--glow))}
+    html[data-motion="futuristic"] .contact{animation:neonBorder 9s ease-in-out infinite}
+    @media(max-width:560px){.nav{gap:9px}.navtools{gap:6px}.motion-menu>summary,.theme-menu>summary{padding:8px 10px;font-size:.75rem}.motion-menu .theme-popup{right:-80px}}
+    @media(prefers-reduced-motion:reduce){.motion-ready .motion-item{opacity:1!important;transform:none!important;transition:none!important}.motion-dot{display:none!important}.motion-field::before,.motion-field::after,.section-head::after{animation:none!important}.panel.motion-reactive{transform:none!important}.panel.motion-reactive:hover{transform:none!important}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="motion-field" aria-hidden="true">
+    <span class="motion-dot" style="--x:11%;--y:13%;--t:7s;--d:-2s"></span>
+    <span class="motion-dot" style="--x:83%;--y:19%;--t:11s;--d:-3s"></span>
+    <span class="motion-dot" style="--x:28%;--y:43%;--t:9s;--d:-5s"></span>
+    <span class="motion-dot" style="--x:68%;--y:58%;--t:13s;--d:-4s"></span>
+    <span class="motion-dot" style="--x:6%;--y:77%;--t:12s;--d:-1s"></span>
+    <span class="motion-dot" style="--x:94%;--y:87%;--t:8s;--d:-6s"></span>
+    <span class="motion-dot" style="--x:37%;--y:91%;--t:14s;--d:-5s"></span>
+    <span class="motion-dot" style="--x:61%;--y:8%;--t:9s;--d:-3s"></span>
+    <span class="motion-dot" style="--x:52%;--y:27%;--t:10s;--d:-7s"></span>
+    <span class="motion-dot" style="--x:15%;--y:60%;--t:15s;--d:-5s"></span>
+    <span class="motion-dot" style="--x:74%;--y:81%;--t:13s;--d:-8s"></span>
+    <span class="motion-dot" style="--x:41%;--y:74%;--t:8s;--d:-4s"></span>
+  </div>
   <header class="topbar">
     <nav class="container nav" aria-label="Primary navigation">
       <a href="#home" class="wordmark" aria-label="Sairam home"><strong>SAIRAM</strong><em>.</em></a>
@@ -175,6 +257,14 @@
             <button class="theme-opt" data-theme-choice="violet" type="button" aria-pressed="false"><span class="theme-dots" style="--opt-bg:#110C22"><i style="--swatch:#C4A5FF"></i><i style="--swatch:#FA96D2"></i><i style="--swatch:#FAF4FF"></i></span> Royal Violet</button>
             <button class="theme-opt" data-theme-choice="forest" type="button" aria-pressed="false"><span class="theme-dots" style="--opt-bg:#061B18"><i style="--swatch:#70E6AD"></i><i style="--swatch:#ECCB87"></i><i style="--swatch:#F0FFF8"></i></span> Forest Gold</button>
             <button class="theme-opt" data-theme-choice="ivory" type="button" aria-pressed="false"><span class="theme-dots" style="--opt-bg:#F5F7FB"><i style="--swatch:#2764DD"></i><i style="--swatch:#168F99"></i><i style="--swatch:#FFFFFF"></i></span> Ivory Blue</button>
+          </div>
+        </details>
+        <details class="theme-menu motion-menu" id="motionMenu">
+          <summary>✧ &nbsp; Motion</summary>
+          <div class="theme-popup" role="group" aria-label="Choose animation style">
+            <h3>Animation style</h3>
+            <button class="motion-opt" data-motion-choice="smooth" type="button" aria-pressed="false"><span class="motion-symbol">◌</span><span><b>Smooth Professional</b><small>Elegant movement · soft hover glow</small></span></button>
+            <button class="motion-opt" data-motion-choice="futuristic" type="button" aria-pressed="true"><span class="motion-symbol">✦</span><span><b>Strong Futuristic</b><small>Neon grid · 3D tilt · particles</small></span></button>
           </div>
         </details>
         <a class="navcv" href="./Sairam_Resume.pdf" download="Kasukurthi_Sairam_CV.pdf">↓ Resume</a>
@@ -294,6 +384,9 @@
     const siteId=root.dataset.siteId;
     const contentKey='sairam-v2-content-'+siteId;
     const themeKey='sairam-v2-theme-'+siteId;
+    const motionKey='sairam-v3-motion-'+siteId;
+    const motionMenu=document.getElementById('motionMenu');
+    const motionButtons=[...document.querySelectorAll('[data-motion-choice]')];
     const editable=[...document.querySelectorAll('[data-edit]')];
     const editBtn=document.getElementById('editBtn');
     const saveBtn=document.getElementById('saveBtn');
@@ -325,8 +418,29 @@
       if(storedTheme)applyTheme(storedTheme,false);
     }catch(e){}
     updateEmail();
+    function applyMotion(preset,persist=true){
+      if(!['smooth','futuristic'].includes(preset))return;
+      root.dataset.motion=preset;
+      motionButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.motionChoice===preset)));
+      if(persist){
+        try{localStorage.setItem(motionKey,preset)}catch(e){}
+        try{
+          const url=new URL(location.href);
+          url.searchParams.set('motion',preset);
+          history.replaceState(null,'',url.toString());
+        }catch(e){}
+      }
+    }
+    let chosenMotion='futuristic';
+    try{
+      const fromLink=new URL(location.href).searchParams.get('motion');
+      const fromStorage=localStorage.getItem(motionKey);
+      chosenMotion=['smooth','futuristic'].includes(fromLink)?fromLink:fromStorage;
+    }catch(e){}
+    applyMotion(['smooth','futuristic'].includes(chosenMotion)?chosenMotion:'futuristic',false);
+    motionButtons.forEach(btn=>btn.addEventListener('click',()=>{applyMotion(btn.dataset.motionChoice);motionMenu.open=false;}));
     themeButtons.forEach(btn=>btn.addEventListener('click',()=>{applyTheme(btn.dataset.themeChoice);themeMenu.open=false;}));
-    document.addEventListener('click',event=>{if(!themeMenu.contains(event.target))themeMenu.open=false});
+    document.addEventListener('click',event=>{if(!themeMenu.contains(event.target))themeMenu.open=false;if(!motionMenu.contains(event.target))motionMenu.open=false});
     function editMode(enabled){
       document.body.classList.toggle('editing',enabled);
       editable.forEach(el=>el.setAttribute('contenteditable',enabled?'true':'false'));
@@ -345,10 +459,13 @@
       const copy=document.documentElement.cloneNode(true);
       copy.dataset.siteId='sairam-export-'+Date.now();
       copy.dataset.theme=root.dataset.theme;
+      copy.dataset.motion=root.dataset.motion;
       copy.querySelector('body').classList.remove('editing');
       copy.querySelectorAll('[data-edit]').forEach(el=>el.setAttribute('contenteditable','false'));
       copy.querySelectorAll('[data-theme-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.themeChoice===root.dataset.theme)));
+      copy.querySelectorAll('[data-motion-choice]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.motionChoice===root.dataset.motion)));
       copy.querySelector('#themeMenu').removeAttribute('open');
+      copy.querySelector('#motionMenu').removeAttribute('open');
       copy.querySelector('#ownerTools').removeAttribute('open');
       copy.querySelector('#editBtn').removeAttribute('hidden');
       copy.querySelector('#saveBtn').setAttribute('hidden','');
@@ -439,6 +556,62 @@
     },{passive:true});
     window.addEventListener('resize',updateProgress);
     updateProgress();
+
+    // Reveal individual elements throughout the site, not just whole sections.
+    // IntersectionObserver keeps animation cheap on long pages.
+    if(!reduceMotion && 'IntersectionObserver' in window){
+      const items=[...document.querySelectorAll('.hero > div, .section-head, .about-main, .about-aside, .cap-card, .job, .toolbox, .simple-panel, .contact, .workflow-illustration')];
+      items.forEach((el,i)=>{el.classList.add('motion-item');el.style.setProperty('--stagger',((i%4)*70)+'ms')});
+      const itemObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-visible');itemObserver.unobserve(entry.target)}});
+      },{threshold:.06,rootMargin:'0px 0px -18px 0px'});
+      items.forEach(el=>itemObserver.observe(el));
+      document.documentElement.classList.add('motion-ready');
+    }
+    // React when the pointer enters any content section, panel or workflow card.
+    // Motion preset controls both glow strength and optional 3D tilting.
+    const finePointer=!reduceMotion && window.matchMedia('(pointer:fine)').matches;
+    if(finePointer){
+      const targets=[...document.querySelectorAll('main .section, main .panel, main .visual-frame, main .contact')];
+      targets.forEach(el=>el.classList.add(el.classList.contains('section')?'motion-zone':'motion-reactive'));
+      let pending=false,lastEvent=null,lastTilt=null;
+      const clearTilt=()=>{
+        if(lastTilt){lastTilt.style.setProperty('--tilt-x','0deg');lastTilt.style.setProperty('--tilt-y','0deg');lastTilt=null}
+      };
+      document.addEventListener('pointermove',event=>{
+        if(event.pointerType!=='mouse'&&event.pointerType!=='pen')return;
+        lastEvent={x:event.clientX,y:event.clientY,element:event.target};
+        if(pending)return;
+        pending=true;
+        requestAnimationFrame(()=>{
+          pending=false;
+          if(!lastEvent)return;
+          const {x,y,element}=lastEvent;
+          if(!(element instanceof Element))return;
+          const section=element.closest('main .section');
+          const card=element.closest('main .motion-reactive');
+          const paint=target=>{
+            if(!target)return null;
+            const box=target.getBoundingClientRect();
+            const px=Math.max(0,Math.min(100,(x-box.left)/box.width*100));
+            const py=Math.max(0,Math.min(100,(y-box.top)/box.height*100));
+            target.style.setProperty('--hover-x',px+'%');
+            target.style.setProperty('--hover-y',py+'%');
+            return {px,py};
+          };
+          if(section)paint(section);
+          const coords=paint(card);
+          if(lastTilt&&lastTilt!==card)clearTilt();
+          if(card&&card.classList.contains('panel')&&coords&&root.dataset.motion==='futuristic'){
+            card.style.setProperty('--tilt-x',((50-coords.py)*.042)+'deg');
+            card.style.setProperty('--tilt-y',((coords.px-50)*.042)+'deg');
+            lastTilt=card;
+          }else clearTilt();
+        });
+      },{passive:true});
+      document.addEventListener('pointerleave',clearTilt);
+      motionButtons.forEach(btn=>btn.addEventListener('click',clearTilt));
+    }
   })();
   </script>
 </body>
